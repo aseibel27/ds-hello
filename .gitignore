@@ -18,6 +18,7 @@ build/
 
 # IDE-specific files
 .vscode/
+.clangd
 
 # ROM files
 ROMs/
