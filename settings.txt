@@ -1,0 +1,2 @@
+[settings]
+rom_path=fat:/ROMs/GB/la.gb

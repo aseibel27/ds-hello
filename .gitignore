@@ -1,0 +1,23 @@
+# Compiled object files
+*.d
+*.o
+*.elf
+*.map
+
+# Executable files
+*.nds
+
+# Build directories
+build/
+
+# Logs
+
+# Saves
+
+# Platform-dependent
+
+# IDE-specific files
+.vscode/
+
+# ROM files
+ROMs/

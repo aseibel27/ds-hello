@@ -1,0 +1,34 @@
+20260830 - Setting up DS PICO flashcart
+-Video tutorial: https://www.youtube.com/watch?v=D8hEqTpQ1Ng
+-Guide: https://sanrax.github.io/flashcart-guides/cart-guides/dspico/
+-DS PICO firmware: 3DS top screen shows "Nintendo DS Demonstration", meaning it has WRFUxxed firmware already flashed
+-MicroSD card: My DS PICO came with an 8 gb microSD card - I double checked that it is formatted as FAT32 - It does have 2 other small unclassified partitions, not sure what those are
+-Download the latest Pico Package for DSpico, extract "_pico" folder and "_picoboot.nds" file, copy to microsd card
+-Create "Games" folder on microsd card, download any nds games from Vimm's Lair https://vimm.net/vault/DS and copy to Games folder
+-Put microSD card back into flashcart, put flashcart into DS - Any NDS game should now work on any DS
+-Gameyob emulator installation instructions: https://sanrax.github.io/flashcart-guides/tutorials/emulators-pico/#__tabbed_1_2
+
+20260830 - Setting up BlocksDS development kit and Wonderful Toolchain dependency
+-Wonderful Toolchain installation instructions: https://wonderful.asie.pl/wiki/doku.php?id=getting_started
+-Run installer, follow instructions, use default options
+-post-installation instructions: https://wonderful.asie.pl/wiki/doku.php?id=getting_started:finish
+-Add env variables so that wf-pacman works:
+export PATH=/opt/wonderful/bin:$PATH
+export WONDERFUL_TOOLCHAIN=/opt/wonderful
+-make sure wonderful toolchain is updated: wf-pacman -Syu
+-add blocksds repo to package manager:
+wf-pacman -Syu wf-tools
+wf-config repo enable blocksds
+wf-pacman -Syu
+-Install BlocksDS and ARM toolchain: wf-pacman -S blocksds-toolchain
+-Install documentation and examples: wf-pacman -S blocksds-docs
+-Setup Env variables: source /opt/wonderful/bin/wf-env
+-Try example: cd /opt/wonderful/thirdparty/blocksds/core/examples/, go to graphics_3d/volumetric_shadow and type make - this creates a .nds file that can be transferred to flashcart
+
+20260831 - Install melonDS emulator
+flatpak website: https://flathub.org/en/apps/net.kuribo64.melonDS
+flatpak install flathub net.kuribo64.melonDS
+flatpak run net.kuribo64.melonDS
+
+20261212 - Run gameyob emulator on melonDS
+-In order for gameyob to access a file system, need to enable melonDS virtual SD card feature: Config > Emu settings > DLDI tab > Sync SD to folder: ROMs folder
